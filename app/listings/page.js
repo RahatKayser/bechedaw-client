@@ -1,8 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useData, Card, Status } from "../lib";
 export default function Listings() {
   const [f, set] = useState({ page: 1 });
+  useEffect(() => { set({ page: 1, ...Object.fromEntries(new URLSearchParams(location.search)) }); }, []);
   const l = useData(`/listings?${new URLSearchParams(f)}`);
   const c = useData("/categories");
   const change = (e) => set({ ...f, [e.target.name]: e.target.value, page: 1 });
